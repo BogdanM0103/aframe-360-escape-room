@@ -1,0 +1,6 @@
+# Markdown / notes files stay local
+*.md
+*.md.txt
+
+# Python cache from tools/
+__pycache__/
