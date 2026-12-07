@@ -11,6 +11,10 @@
  * If you prefer reading coordinates from the image file itself (u = x / width,
  * v = y / height), the conversion with sky rotation R is:
  *   yaw = R + 270 - 360 * u      pitch = 90 - 180 * v
+ *
+ * Current photo: IMG_7467, a wide shot placed in the middle of a 2:1 canvas with
+ * blurred filler above and below. Values below were estimated from that image
+ * (R = -90) and still need a visual check in index.html?debug=1.
  */
 window.ROOM_CONFIG = {
   // The 4-digit exit code. Must match the digits of the clues below, in clue order.
@@ -20,34 +24,34 @@ window.ROOM_CONFIG = {
   // -90 puts the centre of the image straight ahead.
   skyRotationY: -90,
 
-  // Intro / story panel (back wall, above the projector screen).
-  intro: { yaw: 0, pitch: 8, distance: 4 },
+  // Intro / story panel (on the hand-painted "Shelter Escape House" sign).
+  intro: { yaw: 4, pitch: -2, distance: 4 },
 
-  // Arrow hinting where the exit is (to the right of the intro panel).
-  arrow: { yaw: -38, pitch: 2, distance: 4 },
+  // Arrow hinting where the exit is (pointing at the wooden door on the right).
+  arrow: { yaw: -62, pitch: 0, distance: 4 },
 
-  // The locked exit door: padlock hotspot, label above it, outline corners.
-  padlock: { yaw: -156.6, pitch: 0, distance: 5 },
-  exitLabel: { yaw: -156.6, pitch: 17, distance: 5 },
+  // The locked exit door: padlock hotspot on the door's left edge, label above it, outline corners.
+  padlock: { yaw: -62.2, pitch: -11, distance: 5 },
+  exitLabel: { yaw: -62.2, pitch: 4, distance: 5 },
   doorOutline: [
-    { yaw: -149.4, pitch: 12.2 },
-    { yaw: -164.7, pitch: 12.2 },
-    { yaw: -164.7, pitch: -11.2 },
-    { yaw: -149.4, pitch: -11.2 }
+    { yaw: -61.7, pitch: 37 },
+    { yaw: -132, pitch: 37 },
+    { yaw: -132, pitch: -6 },
+    { yaw: -61.7, pitch: -6 }
   ],
   doorOutlineDistance: 5,
 
   // Keypad pops up between the player and the door.
-  keypad: { yaw: -156.6, pitch: 2, distance: 2.4 },
+  keypad: { yaw: -112, pitch: 2, distance: 2.4 },
 
   // Success panel.
-  success: { yaw: -156.6, pitch: 6, distance: 3.2 },
+  success: { yaw: -120.5, pitch: 6, distance: 3.2 },
 
   // The four hidden clues (sticky notes). "label" tells the order.
   clues: [
-    { digit: '7', label: '1/4', yaw: 91.8, pitch: 7, distance: 5, roll: -8 },     // on the middle window
-    { digit: '3', label: '2/4', yaw: 14.4, pitch: 61, distance: 5, roll: 12 },    // ceiling, next to a light
-    { digit: '9', label: '3/4', yaw: -118.8, pitch: 9, distance: 5, roll: 6 },    // on the big TV screen
-    { digit: '1', label: '4/4', yaw: 34.2, pitch: -48, distance: 3.2, roll: -15 } // on the table's cable cover
+    { digit: '7', label: '1/4', yaw: 104.4, pitch: -15.5, distance: 5, roll: -8 },   // low on the left wooden door
+    { digit: '3', label: '2/4', yaw: -13.4, pitch: 30, distance: 5, roll: 12 },     // on the ceiling, next to the hanging lamp
+    { digit: '9', label: '3/4', yaw: 153.7, pitch: -15.5, distance: 5, roll: 6 },   // on the black curtain by the pumpkin figure
+    { digit: '1', label: '4/4', yaw: 16.6, pitch: -31.3, distance: 3.2, roll: -15 } // on the wall below the sign
   ]
 };
